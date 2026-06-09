@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Healing Story | Divine Interruptions KC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --hot-pink: #DB2777;
+      --plum: #6b2d5e;
+      --rose: #F4A7C3;
+      --rose-light: #FBD0E0;
+      --rose-pale: #FDE6EE;
+      --rose-whisper: #FFF5F9;
+      --off-white: #FCFBFB;
+      --ink: #2b1a26;
+      --soft-ink: #5a4452;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--off-white);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: var(--rose-whisper);
+      padding: 32px 24px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--rose-light);
+    }
+    .site-header img { max-width: 260px; width: 100%; height: auto; }
+    .tagline {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--soft-ink);
+      margin-top: 10px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(150deg, var(--rose-whisper) 0%, var(--rose-pale) 100%);
+      padding: 56px 24px 44px;
+      text-align: center;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 6vw, 56px);
+      font-weight: 400;
+      color: var(--plum);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-subtitle {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--soft-ink);
+      letter-spacing: 0.04em;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* MILESTONE + NAME CARD */
+    .top-card {
+      background: white;
+      border: 1px solid var(--rose-light);
+      border-radius: 16px;
+      padding: 32px;
+      margin: 40px 0 0;
+      text-align: center;
+    }
+    .milestone-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--hot-pink);
+      margin-bottom: 16px;
+    }
+    .milestone-options { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .milestone-option input[type="radio"] { display: none; }
+    .milestone-option label {
+      display: block;
+      padding: 11px 26px;
+      border: 2px solid var(--rose-light);
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--soft-ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .milestone-option input[type="radio"]:checked + label {
+      background: var(--hot-pink);
+      border-color: var(--hot-pink);
+      color: white;
+    }
+    .milestone-option label:hover { border-color: var(--rose); color: var(--plum); }
+
+    .name-date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+      text-align: left;
+    }
+    @media (max-width: 480px) { .name-date-row { grid-template-columns: 1fr; } }
+
+    /* INTRO QUOTE */
+    .intro-block {
+      background: var(--rose-pale);
+      border-left: 3px solid var(--rose);
+      border-radius: 0 12px 12px 0;
+      padding: 22px 26px;
+      margin: 28px 0;
+    }
+    .intro-block p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--plum);
+      line-height: 1.75;
+    }
+
+    /* FORM SECTIONS */
+    .form-section {
+      background: white;
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-top: 20px;
+      border: 1px solid var(--rose-pale);
+    }
+    @media (max-width: 520px) { .form-section { padding: 24px 18px; } }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rose-pale);
+    }
+    .section-number {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      background: var(--rose-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      color: var(--hot-pink);
+      margin-top: 3px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--plum);
+      line-height: 1.2;
+    }
+
+    /* FIELDS */
+    .field-group { margin-bottom: 26px; }
+    .field-group:last-child { margin-bottom: 0; }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+      line-height: 1.5;
+    }
+    .field-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--soft-ink);
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--rose-whisper);
+      border: 1.5px solid var(--rose-light);
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--hot-pink);
+      background: white;
+    }
+    textarea { min-height: 96px; }
+    textarea.tall { min-height: 130px; }
+
+    /* SCALE */
+    .scale-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .scale-option input[type="radio"] { display: none; }
+    .scale-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 90px;
+    }
+    .scale-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--rose-light);
+      background: var(--rose-whisper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      color: var(--soft-ink);
+      transition: all 0.2s;
+    }
+    .scale-text {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--soft-ink);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .scale-option input:checked + label .scale-circle {
+      background: var(--hot-pink);
+      border-color: var(--hot-pink);
+      color: white;
+    }
+    .scale-option input:checked + label .scale-text {
+      color: var(--plum);
+      font-weight: 600;
+    }
+
+    /* SENTENCE PAIR */
+    .sentence-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 540px) { .sentence-pair { grid-template-columns: 1fr; } }
+    .sentence-pair .italic-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--plum);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* CHECKBOXES */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 9px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      background: var(--rose-whisper);
+      border: 1.5px solid var(--rose-light);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .checkbox-item:hover { border-color: var(--rose); }
+    .checkbox-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--hot-pink);
+      flex-shrink: 0;
+    }
+    .checkbox-item span { font-size: 12px; color: var(--ink); line-height: 1.4; }
+
+    /* TESTIMONIAL SECTION */
+    .testimonial-section {
+      background: linear-gradient(135deg, var(--rose-pale) 0%, var(--rose-whisper) 100%);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-top: 20px;
+      border: 1px solid var(--rose-light);
+    }
+    @media (max-width: 520px) { .testimonial-section { padding: 24px 18px; } }
+    .testimonial-intro {
+      font-size: 13px;
+      color: var(--soft-ink);
+      margin: 8px 0 22px;
+      line-height: 1.75;
+    }
+
+    /* RADIO STACK */
+    .radio-stack { display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 15px;
+      background: white;
+      border: 1.5px solid var(--rose-light);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .radio-item input[type="radio"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--hot-pink);
+      flex-shrink: 0;
+    }
+    .radio-item span { font-size: 13px; color: var(--ink); }
+    .radio-item:has(input:checked) {
+      border-color: var(--hot-pink);
+      background: var(--rose-whisper);
+    }
+
+    /* SUBMIT */
+    .submit-section { text-align: center; margin-top: 40px; }
+    .submit-note {
+      font-size: 12px;
+      color: var(--soft-ink);
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+    .submit-btn {
+      display: inline-block;
+      padding: 15px 48px;
+      background: var(--hot-pink);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .submit-btn:hover { background: var(--plum); transform: translateY(-1px); }
+
+    /* FOOTER */
+    .site-footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--rose-light);
+      margin-top: 60px;
+    }
+    .footer-thank-you {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--plum);
+      margin-bottom: 10px;
+    }
+    .footer-info { font-size: 12px; color: var(--soft-ink); line-height: 1.9; }
+    .footer-info a { color: var(--hot-pink); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <img src="https://d1yei2z3i6k35z.cloudfront.net/14788152/6a25e4441a0030.02705851_DI_Logo_Banner_HotPink.png" alt="Divine Interruptions KC" />
+    <p class="tagline">Neuroscience Driven &nbsp;·&nbsp; Faith Rooted &nbsp;·&nbsp; Hope Filled</p>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">Your Healing Story</h1>
+    <p class="hero-subtitle">A milestone reflection for the journey we are walking together</p>
+  </section>
+
+  <div class="container">
+
+    <form name="healing-story" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="healing-story" />
+      <p style="display:none"><input name="bot-field" /></p>
+
+      <!-- Milestone + Name -->
+      <div class="top-card">
+        <p class="milestone-label">Which milestone is this reflection for?</p>
+        <div class="milestone-options">
+          <div class="milestone-option">
+            <input type="radio" name="session_type" id="session5" value="5th Session Reflection" />
+            <label for="session5">5th Session Reflection</label>
+          </div>
+          <div class="milestone-option">
+            <input type="radio" name="session_type" id="session10" value="10th Session Reflection" />
+            <label for="session10">10th Session Reflection</label>
+          </div>
+        </div>
+        <div class="name-date-row">
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="client_name">Your Name</label>
+            <input type="text" name="client_name" id="client_name" placeholder="Your full name" />
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="session_date">Today's Date</label>
+            <input type="date" name="session_date" id="session_date" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Intro -->
+      <div class="intro-block">
+        <p>I am so glad you are here. Reaching this milestone means you showed up, again and again, even when it was not easy. I do not take that lightly. These questions are not a test. They are an invitation to pause, to notice what is shifting, and to put words to something that sometimes lives below language. Take your time. There are no wrong answers here.</p>
+      </div>
+
+      <!-- Section 1 -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-number">1</div>
+          <h2 class="section-title">Where You Started</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="where_started">What was weighing on you most when you first came in? What were you hoping to find?</label>
+          <textarea name="where_started" id="where_started" class="tall"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="nervous_system_before">How would you describe what your nervous system felt like before we began? What words or pictures come to mind?</label>
+          <textarea name="nervous_system_before" id="nervous_system_before"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="daily_life_before">Think about your sleep, your energy, how your body felt, your thoughts, your day-to-day reactions.</label>
+          <textarea name="daily_life_before" id="daily_life_before"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-number">2</div>
+          <h2 class="section-title">What Is Shifting</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Compared to your first session, how would you describe where you are now?</label>
+          <div class="scale-wrap">
+            <div class="scale-option">
+              <input type="radio" name="shifting_scale" id="scale1" value="1 - Still pretty heavy" />
+              <label for="scale1"><div class="scale-circle">1</div><span class="scale-text">Still pretty heavy</span></label>
+            </div>
+            <div class="scale-option">
+              <input type="radio" name="shifting_scale" id="scale2" value="2 - A little lighter" />
+              <label for="scale2"><div class="scale-circle">2</div><span class="scale-text">A little lighter</span></label>
+            </div>
+            <div class="scale-option">
+              <input type="radio" name="shifting_scale" id="scale3" value="3 - Noticeably different" />
+              <label for="scale3"><div class="scale-circle">3</div><span class="scale-text">Noticeably different</span></label>
+            </div>
+            <div class="scale-option">
+              <input type="radio" name="shifting_scale" id="scale4" value="4 - Significantly shifted" />
+              <label for="scale4"><div class="scale-circle">4</div><span class="scale-text">Significantly shifted</span></label>
+            </div>
+            <div class="scale-option">
+              <input type="radio" name="shifting_scale" id="scale5" value="5 - A real turning point" />
+              <label for="scale5"><div class="scale-circle">5</div><span class="scale-text">A real turning point</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="daily_life_now">What is different in your daily life now? Even the small things count.</label>
+          <span class="field-hint">Sleep, focus, mood, energy, relationships, physical symptoms, reactions to stress...</span>
+          <textarea name="daily_life_now" id="daily_life_now" class="tall"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" style="margin-bottom:12px;">Finish these sentences in your own words:</label>
+          <div class="sentence-pair">
+            <div>
+              <span class="italic-label">Before, I couldn't...</span>
+              <textarea name="before_sentence" style="min-height:80px;"></textarea>
+            </div>
+            <div>
+              <span class="italic-label">Now I can...</span>
+              <textarea name="now_sentence" style="min-height:80px;"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" style="margin-bottom:10px;">Where are you noticing the shift most? Check all that apply.</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" name="shift_areas" value="My body (sleep, tension, pain)" /><span>My body (sleep, tension, pain)</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="shift_areas" value="My mind (focus, clarity, calm thoughts)" /><span>My mind (focus, clarity, calm)</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="shift_areas" value="My emotions (reactions, mood, regulation)" /><span>My emotions (reactions, mood)</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="shift_areas" value="My energy and motivation" /><span>My energy and motivation</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="shift_areas" value="My relationships" /><span>My relationships</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="shift_areas" value="My spirit and inner peace" /><span>My spirit and inner peace</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="shift_areas" value="Something I did not expect" /><span>Something I did not expect</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-number">3</div>
+          <h2 class="section-title">Your Story</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="shift_moment">Was there a moment, a session, or a realization that felt like something shifted? Tell me about it.</label>
+          <span class="field-hint">It does not have to be dramatic. Even a quiet moment counts.</span>
+          <textarea name="shift_moment" id="shift_moment" class="tall"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="what_surprised">What surprised you most about this process?</label>
+          <textarea name="what_surprised" id="what_surprised"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="friend_advice">If a friend told you they were struggling but were not sure this would work for them, what would you say?</label>
+          <span class="field-hint">Your honest words here are some of the most powerful tools I have for helping others find their way in.</span>
+          <textarea name="friend_advice" id="friend_advice" class="tall"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-number">4</div>
+          <h2 class="section-title">Faith and Hope</h2>
+        </div>
+        <p style="font-size:12px;color:var(--soft-ink);margin-bottom:20px;font-style:italic;">Share only what feels right.</p>
+        <div class="field-group">
+          <label class="field-label" for="faith_hope">Has anything shifted for you spiritually or in your sense of inner peace? Is there a scripture, a word, or a moment with God that has felt woven into this journey?</label>
+          <textarea name="faith_hope" id="faith_hope" class="tall"></textarea>
+        </div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-number">5</div>
+          <h2 class="section-title">Looking Ahead</h2>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="looking_ahead">What are you hoping for from here, whether that is continuing sessions, stepping into something new, or simply holding onto what has been restored?</label>
+          <textarea name="looking_ahead" id="looking_ahead" class="tall"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="feedback">Is there anything I could do better to support you going forward? I genuinely want to know.</label>
+          <textarea name="feedback" id="feedback"></textarea>
+        </div>
+      </div>
+
+      <!-- Testimonial -->
+      <div class="testimonial-section">
+        <h2 class="section-title">Sharing Your Story</h2>
+        <p class="testimonial-intro">Stories are one of the most powerful ways I can help someone who is still searching for hope. If any part of what you have shared today feels like something you would be willing to pass on, I would be honored to use it so that others can see that healing is possible. You stay in complete control of how your words are shared and how you are identified.</p>
+
+        <label class="field-label" style="margin-bottom:12px;">I give permission for Christina to use my responses as a testimonial:</label>
+        <div class="radio-stack">
+          <label class="radio-item"><input type="radio" name="testimonial_permission" value="Yes, full name" /><span>Yes, you may use my responses with my full name</span></label>
+          <label class="radio-item"><input type="radio" name="testimonial_permission" value="Yes, first name only" /><span>Yes, you may use my responses with my first name only</span></label>
+          <label class="radio-item"><input type="radio" name="testimonial_permission" value="Yes, initials only" /><span>Yes, you may use my responses with my initials only</span></label>
+          <label class="radio-item"><input type="radio" name="testimonial_permission" value="Yes, anonymously only" /><span>Yes, anonymously only, no identifying information</span></label>
+          <label class="radio-item"><input type="radio" name="testimonial_permission" value="Keep private" /><span>I would prefer to keep these responses private for now</span></label>
+        </div>
+
+        <div class="name-date-row">
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="signature">Signature or Printed Name</label>
+            <input type="text" name="signature" id="signature" />
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="sig_date">Date</label>
+            <input type="date" name="sig_date" id="sig_date" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-section">
+        <p class="submit-note">Your responses are submitted securely and go directly to Christina.</p>
+        <button type="submit" class="submit-btn">Submit Your Healing Story</button>
+      </div>
+
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    <p class="footer-thank-you">Thank you for trusting me with your story.</p>
+    <p class="footer-info">
+      It is an honor to be part of your journey.<br />
+      Divine Interruptions KC &nbsp;·&nbsp; 213 W Mason St, Suite A, Odessa, MO 64076<br />
+      <a href="https://divineinterruptionskc.com">divineinterruptionskc.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>
